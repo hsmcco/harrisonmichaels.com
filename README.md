@@ -40,8 +40,12 @@ The navigation and footer are copied at the top and bottom of every page. If you
 Put the image in `img/` and add it to a page with:
 
 ```html
-<img src="/img/my-picture.jpg" alt="A short description of the picture" style="width:100%">
+<img src="../img/my-picture.jpg" alt="A short description of the picture" style="width:100%">
 ```
+
+Links between pages are relative (`../about/`, `../../css/site.css`), so the site works both at
+www.harrisonmichaels.com and at a temporary GitHub address. Use one `../` for each folder level
+the page is in: `about/index.html` uses `../`, and `projects/sts-horizon/index.html` uses `../../`.
 
 Keep photos under about 500 KB so pages load fast.
 
