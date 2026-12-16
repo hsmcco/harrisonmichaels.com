@@ -75,7 +75,7 @@
           <li>The client signs and submits, which locks the request.</li>
           <li>Staff either return it with a note or start the compliance check.</li>
         </ol>
-        <p>The compliance check sends the submission through AWS into Snowflake. There, a language model reads the issuer's SEC filings to identify executives, directors and other parties, and those names are screened for anti-money-laundering risk.</p>
+        <p>The compliance check sends the submission through AWS into Snowflake. There, a language model reads the issuer's SEC filings to identify executives, directors and other parties, and those names are screened for anti-money-laundering risk through ComplyAdvantage.</p>
 
         <h3>Preborrow</h3>
         <p>Staff add, edit and delete preborrow activity and rates from the portal, with filters, CSV export and a history for every row. Snowflake holds the data and the portal keeps no copy. Every change goes through a stored procedure that writes the change and its audit entry together.</p>
@@ -133,7 +133,7 @@
             <tr><th scope="row">Hosting</th><td>AWS ECS, with the sandbox in its own AWS account</td></tr>
             <tr><th scope="row">Files and intake</th><td>Amazon S3 and AWS Lambda, reached through a cross-account IAM role</td></tr>
             <tr><th scope="row">Data warehouse</th><td>Snowflake, called over its SQL API with key-pair authentication</td></tr>
-            <tr><th scope="row">Compliance</th><td>SEC EDGAR filings, a language model running in Snowflake, and an external screening service</td></tr>
+            <tr><th scope="row">Compliance</th><td>SEC EDGAR filings, a language model running in Snowflake, and ComplyAdvantage for screening</td></tr>
             <tr><th scope="row">Delivery</th><td>GitHub pull requests with peer review, automated tests and security scans, and automatic deploys to the sandbox</td></tr>
           </tbody>
         </table>
