@@ -1,0 +1,182 @@
+/* harrisonmichaels.com — one stylesheet for every page.
+   Colors and type come from the design canvas: grayscale, Source Serif 4 + IBM Plex Mono. */
+
+:root {
+  --ink: #111111;
+  --body: #333333;
+  --muted: #555555;
+  --rule: #cccccc;
+  --wash: #f4f4f2;
+  --paper: #ffffff;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --measure: 680px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eeeeee;
+    --body: #cfcfcf;
+    --muted: #a0a0a0;
+    --rule: #444444;
+    --wash: #1c1c1c;
+    --paper: #111111;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Links: dotted underline, like gwern.net */
+a {
+  color: var(--ink);
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--muted); text-decoration-style: solid; }
+
+/* ---------- Boxed small-caps navigation ---------- */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--ink);
+}
+.site-nav a {
+  flex: 1 1 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  font-size: 18px;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  text-decoration: none;
+  border-right: 1px solid var(--ink);
+}
+.site-nav a:last-child { border-right: 0; }
+.site-nav a:hover { background: var(--wash); color: var(--ink); }
+.site-nav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.site-nav .logo { flex: 0 0 auto; padding: 8px 14px; }
+.site-nav .logo img { width: 44px; height: auto; display: block; }
+.logo-dark { display: none !important; }
+@media (prefers-color-scheme: dark) {
+  .logo-light { display: none !important; }
+  .logo-dark { display: block !important; }
+}
+
+/* ---------- Text ---------- */
+h1, h2, h3 { color: var(--ink); line-height: 1.15; }
+h1 { margin: 0; font-size: 44px; font-weight: 700; letter-spacing: -0.01em; }
+h2 {
+  margin: 0;
+  font-size: 26px;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 6px;
+}
+h3 { margin: 0; font-size: 21px; font-weight: 600; }
+p { margin: 0; color: var(--body); }
+ul { margin: 0; padding-left: 22px; color: var(--body); }
+li + li { margin-top: 8px; }
+li::marker { color: var(--muted); }
+
+.lede { font-size: 21px; font-style: italic; color: var(--body); }
+.mono, .meta { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.smallcaps { font-variant: small-caps; letter-spacing: 0.05em; font-weight: 600; }
+.breadcrumb { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.breadcrumb a { color: var(--muted); }
+
+.page-head { display: flex; flex-direction: column; gap: 12px; max-width: var(--measure); }
+.prose { display: flex; flex-direction: column; gap: 18px; max-width: var(--measure); }
+.section { display: flex; flex-direction: column; gap: 16px; max-width: var(--measure); }
+
+/* Home */
+.intro { display: flex; flex-direction: column; gap: 18px; font-size: 20px; max-width: 760px; }
+.intro p + p { text-indent: 2em; }
+.columns { display: flex; flex-wrap: wrap; gap: 48px; }
+.columns > section { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.entry-list { display: flex; flex-direction: column; gap: 16px; font-size: 18px; line-height: 1.5; }
+.entry-list .title { font-weight: 600; }
+.entry-list .desc { display: block; color: var(--body); }
+.columns ul { font-size: 18px; line-height: 1.5; }
+
+/* Experience */
+.job { display: flex; flex-direction: column; gap: 8px; }
+.job + .job { margin-top: 18px; }
+.skills { font-family: var(--mono); font-size: 15px; color: var(--body); }
+
+/* Contact */
+.contact-links { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 20px; }
+.contact-links .label { display: inline-block; width: 110px; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* Picture slot */
+.figure-slot {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.site-footer a { color: var(--muted); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .wrap { padding: 16px 16px 48px; gap: 32px; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 22px; }
+  .intro { font-size: 18px; }
+  .lede { font-size: 18px; }
+  .contact-links { font-size: 17px; }
+  .contact-links .label { display: block; width: auto; }
+  .site-nav { border-width: 1px 0 0 1px; }
+  .site-nav a, .site-nav a:last-child { flex: 1 1 50%; font-size: 16px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .site-nav .logo { flex: 1 1 100%; justify-content: center; }
+}
+
+@media print {
+  .site-nav { display: none; }
+  a { text-decoration: none; }
+}
