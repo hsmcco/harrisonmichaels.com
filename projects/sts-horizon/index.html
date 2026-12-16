@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>STS Horizon · Harrison Michaels</title>
-  <meta name="description" content="STS Horizon, a project by Harrison Michaels.">
+  <meta name="description" content="STS Horizon: a client portal built for broker-dealers, bringing stock locates, securities deposits and preborrow records behind one login.">
   <meta property="og:title" content="STS Horizon · Harrison Michaels">
-  <meta property="og:description" content="STS Horizon, a project by Harrison Michaels.">
+  <meta property="og:description" content="STS Horizon: a client portal built for broker-dealers, bringing stock locates, securities deposits and preborrow records behind one login.">
   <meta property="og:type" content="website">
   <link rel="icon" href="../../favicon.ico" sizes="32x32">
   <link rel="icon" href="../../img/favicon-light-32.png" type="image/png" media="(prefers-color-scheme: light)">
@@ -32,20 +32,119 @@
       <header class="page-head">
         <div class="breadcrumb"><a href="../../projects/">Projects</a> / STS Horizon</div>
         <h1>STS Horizon</h1>
-        <p class="lede">Write-up coming soon.</p>
-        <!-- Optional meta line, e.g.: <div class="meta">Started 2026 · Status: in progress · Rails · AWS</div> -->
+        <p class="lede">A client portal built for broker-dealers. It puts stock locates, securities deposits and preborrow records behind one login, for the firm and for its clients.</p>
+        <div class="meta">Since October 2026 · Status: running in a sandbox · Ruby on Rails · AWS · Snowflake</div>
       </header>
+
       <article class="prose">
-        <!--
-          When you're ready to write this up, replace this comment with sections like:
-          <h2>Overview</h2>
-          <p>What the project is and the problem it solves.</p>
-          <h2>My role</h2>
-          <ul><li>What you built</li><li>A decision you made</li><li>A result</li></ul>
-          <img src="../../img/sts-horizon-1.png" alt="Describe the picture">
-          <h2>Updates</h2>
-          <p><span class="meta">2026-12-15</span> Newest update first.</p>
-        -->
+        <h2>The problem</h2>
+        <p>At a broker-dealer, a lot of day-to-day work with clients is spread across email, web forms, spreadsheets and separate internal apps. Requests get re-keyed by hand, deposit paperwork can't be saved halfway, and changes to pricing or records are hard to trace.</p>
+        <p>STS Horizon pulls that work into one portal. Clients submit and track their requests there, and the broker-dealer's staff price, review and record them in the same place.</p>
+
+        <h2>What it does</h2>
+        <table class="data">
+          <thead><tr><th>Tool</th><th>Who uses it</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Locates</td><td>Clients and staff</td><td>Sends one request to several clearing firms at once and returns priced offers</td></tr>
+            <tr><td>Deposits</td><td>Clients submit, staff review</td><td>Collects the form and documents for a securities deposit, then hands it to compliance screening</td></tr>
+            <tr><td>Preborrow</td><td>Staff only</td><td>Maintains preborrow activity and rates with a full change log</td></tr>
+            <tr><td>Admin console</td><td>Staff and the platform team</td><td>Manages clients, users, pricing, branding and tool access</td></tr>
+          </tbody>
+        </table>
+
+        <aside class="terms">
+          <div class="terms-title">A few terms</div>
+          <dl>
+            <dt>Locate</dt><dd>Confirmation that shares can be borrowed, which a broker-dealer needs before a short sale.</dd>
+            <dt>Securities deposit</dt><dd>A client placing shares into a brokerage account. The broker-dealer must check where the shares came from and who is involved.</dd>
+            <dt>Preborrow</dt><dd>Shares borrowed ahead of time so they are held for a short sale.</dd>
+            <dt>Clearing firm</dt><dd>The firm that settles trades and supplies the shares to borrow.</dd>
+          </dl>
+        </aside>
+
+        <h3>Locates</h3>
+        <p>A client submits once, and every clearing firm enabled for that client is asked at the same time. Requests can come in through the portal form, a CSV file or an email. Markup is applied automatically, and clients accept or reject offers in the portal or by replying to the offer email, with status updates appearing live. Every clearing-firm message is stored unedited, so staff can replay what happened on any locate.</p>
+
+        <h3>Deposits</h3>
+        <p>Clients build a deposit request over days or weeks, and a person reviews it before any screening runs.</p>
+        <ol>
+          <li>The client starts a named request, which gets its own reference number.</li>
+          <li>The form saves as they type, and anyone at the client's firm can pick up the draft.</li>
+          <li>Files upload one by one, with in-browser previews.</li>
+          <li>Staff mark each file as in good order or not, with a reason the client can see.</li>
+          <li>The client signs and submits, which locks the request.</li>
+          <li>Staff either return it with a note or start the compliance check.</li>
+        </ol>
+        <p>The compliance check sends the submission through AWS into Snowflake. There, a language model reads the issuer's SEC filings to identify executives, directors and other parties, and those names are screened for anti-money-laundering risk.</p>
+
+        <h3>Preborrow</h3>
+        <p>Staff add, edit and delete preborrow activity and rates from the portal, with filters, CSV export and a history for every row. Snowflake holds the data and the portal keeps no copy. Every change goes through a stored procedure that writes the change and its audit entry together.</p>
+
+        <h2>Built for any broker-dealer</h2>
+        <p>STS Horizon is designed so one installation can serve many firms. Most of what differs between them is a setting in the admin console, not a code change.</p>
+        <ul>
+          <li><b>Separate data.</b> Each firm's staff see only their own clients, requests and accounts.</li>
+          <li><b>Own branding.</b> Logo, legal disclaimer and email templates are set per firm.</li>
+          <li><b>Own pricing.</b> Schedules and per-symbol overrides are set by firm, client and clearing firm.</li>
+          <li><b>Own connections.</b> Each clearing firm is enabled only for the firms that use it.</li>
+          <li><b>Only the tools they want.</b> Locates, Deposits and Preborrow can each be switched on or off.</li>
+        </ul>
+
+        <h2>My role</h2>
+        <p>I'm an infrastructure engineer on the team behind STS Horizon. I set the requirements and design for the work below, configured the AWS and Snowflake side, and took each change through review and testing on the sandbox site.</p>
+        <p>When I started, the site was a locates-only tool. The Rails application, the locate workflow, the pricing engine and the core admin console were already built by the team. What I added:</p>
+        <ul>
+          <li>Reworked the site into a multi-tool portal with a home page and tool menu, and renamed it STS Horizon</li>
+          <li>Moved the deposit form from a low-code app into the portal, then grew it into a full request-and-review workflow</li>
+          <li>Moved the preborrow system from a low-code app into the portal, backed by Snowflake</li>
+          <li>Added a third clearing firm as a locate source</li>
+          <li>Extended locates with order splitting, partial acceptance and staff-entered requests</li>
+          <li>Added in-site notifications, a rebuilt staff dashboard and per-tool access switches</li>
+        </ul>
+        <p>I also built the compliance screening pipeline that the Deposits tool feeds into.</p>
+
+        <h2>Problems worth solving</h2>
+        <div class="story">
+          <h3>Turning a single-purpose site into a platform</h3>
+          <p>The site had been built on the assumption that it was only for locates. I reframed it as a portal where each tool is an entry in a shared menu with its own access switch.</p>
+        </div>
+        <div class="story">
+          <h3>Editing live data safely</h3>
+          <p>The preborrow tables feed other systems, so a bad edit would spread. Development ran against a cloned copy, and the portal's database role can't write to the tables directly, only through audited procedures.</p>
+        </div>
+        <div class="story">
+          <h3>Leaving low-code behind without carrying its problems over</h3>
+          <p>In the portal, a client's identity comes from their login instead of a typed field, storage credentials stay on the server, and values are never pasted into SQL text.</p>
+        </div>
+        <div class="story">
+          <h3>Keeping a person in the compliance loop</h3>
+          <p>Submitting a deposit doesn't trigger screening. A reviewer checks the documents and starts it, so incomplete requests never reach the pipeline by accident.</p>
+        </div>
+        <div class="story">
+          <h3>Adding a clearing firm that can't call back</h3>
+          <p>The third firm's service has no way to notify the portal when an answer is ready, so the portal polls and keeps its place between checks. A simulated version of each firm lets the whole flow be tested without touching real systems.</p>
+        </div>
+
+        <h2>Under the hood</h2>
+        <table class="data">
+          <tbody>
+            <tr><th scope="row">Web application</th><td>Ruby on Rails 8.1, Hotwire (Turbo and Stimulus), PostgreSQL</td></tr>
+            <tr><th scope="row">Background work</th><td>Solid Queue</td></tr>
+            <tr><th scope="row">Hosting</th><td>AWS ECS, with the sandbox in its own AWS account</td></tr>
+            <tr><th scope="row">Files and intake</th><td>Amazon S3 and AWS Lambda, reached through a cross-account IAM role</td></tr>
+            <tr><th scope="row">Data warehouse</th><td>Snowflake, called over its SQL API with key-pair authentication</td></tr>
+            <tr><th scope="row">Compliance</th><td>SEC EDGAR filings, a language model running in Snowflake, and an external screening service</td></tr>
+            <tr><th scope="row">Delivery</th><td>GitHub pull requests with peer review, automated tests and security scans, and automatic deploys to the sandbox</td></tr>
+          </tbody>
+        </table>
+        <p>Each clearing firm connects differently: one over XML with webhooks, one over JSON with a quote-then-order flow, and one over SOAP that the portal polls. The portal hides those differences from the client.</p>
+
+        <h2>Where it stands</h2>
+        <p>The multi-tool portal, the Deposits workflow and the Preborrow pages are running in a sandbox environment, along with order splitting and partial acceptance on locates. Next up are a live connection to the third clearing firm, pointing Preborrow at live data, record retention for deposits, and onboarding for additional broker-dealers.</p>
+
+        <!-- Screenshot idea: a sandbox screen with made-up records only.
+             <img src="../../img/sts-horizon-1.png" alt="Describe the screen" style="width:100%"> -->
+
         <p><a href="../../projects/">← All projects</a></p>
       </article>
     </main>
