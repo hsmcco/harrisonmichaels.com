@@ -102,20 +102,25 @@ a:hover { color: var(--muted); text-decoration-style: solid; }
 }
 
 /* Light/dark toggle: a small half-filled circle in the footer, after LinkedIn */
-.footer-links { display: inline-flex; align-items: center; gap: 0.5em; }
-.theme-toggle {
+.footer-links { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 0.5em; white-space: nowrap; line-height: 1; }
+.site-footer .theme-toggle {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  padding: 2px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  height: 1em;
+  vertical-align: middle;
   border: 0;
   background: none;
   color: var(--muted);
   cursor: pointer;
   font: inherit;
 }
-.theme-toggle:hover { color: var(--ink); }
+.site-footer .theme-toggle:hover { color: var(--ink); }
 .theme-toggle:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
-.theme-toggle svg { display: block; }
+.site-footer .theme-toggle svg { display: block; width: 1em; height: 1em; }
 
 /* ---------- Text ---------- */
 h1, h2, h3 { color: var(--ink); line-height: 1.15; }
