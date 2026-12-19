@@ -13,8 +13,21 @@
   --measure: 680px;
 }
 
+/* Dark theme: used when the visitor picks it with the toggle, or when their
+   device prefers dark and they haven't picked light. */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #eeeeee;
+  --body: #cfcfcf;
+  --muted: #a0a0a0;
+  --rule: #444444;
+  --wash: #1c1c1c;
+  --paper: #111111;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --ink: #eeeeee;
     --body: #cfcfcf;
     --muted: #a0a0a0;
@@ -81,10 +94,29 @@ a:hover { color: var(--muted); text-decoration-style: solid; }
 .site-nav .logo { flex: 0 0 auto; padding: 8px 14px; }
 .site-nav .logo img { width: 44px; height: auto; display: block; }
 .logo-dark { display: none !important; }
+:root[data-theme="dark"] .logo-light { display: none !important; }
+:root[data-theme="dark"] .logo-dark { display: block !important; }
 @media (prefers-color-scheme: dark) {
-  .logo-light { display: none !important; }
-  .logo-dark { display: block !important; }
+  :root:not([data-theme="light"]) .logo-light { display: none !important; }
+  :root:not([data-theme="light"]) .logo-dark { display: block !important; }
 }
+
+/* Light/dark toggle: a small half-filled circle at the end of the nav */
+.theme-toggle {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+}
+.theme-toggle:hover { color: var(--ink); background: var(--wash); }
+.theme-toggle:focus-visible { outline: 1px solid var(--ink); outline-offset: -4px; }
+.theme-toggle svg { display: block; }
 
 /* ---------- Text ---------- */
 h1, h2, h3 { color: var(--ink); line-height: 1.15; }
@@ -193,10 +225,11 @@ table.data tbody th { width: 30%; }
   .contact-links .label { display: block; width: auto; }
   .site-nav { border-width: 1px 0 0 1px; }
   .site-nav a, .site-nav a:last-child { flex: 1 1 50%; font-size: 16px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .site-nav .logo { flex: 1 1 100%; justify-content: center; }
+  .site-nav .logo { flex: 1 1 calc(100% - 52px); justify-content: center; order: -2; }
+  .site-nav .theme-toggle { flex: 0 0 52px; order: -1; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
 }
 
 @media print {
-  .site-nav { display: none; }
+  .site-nav, .theme-toggle { display: none; }
   a { text-decoration: none; }
 }

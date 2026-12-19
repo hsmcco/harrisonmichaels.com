@@ -52,5 +52,9 @@ Keep photos under about 500 KB so pages load fast.
 ## Colors and fonts
 
 Everything visual is in `css/site.css`. The colors are at the top under `:root`, and dark mode
-uses the block right after it. Fonts load from Google Fonts: Source Serif 4 for text and
+uses the blocks right after it.
+
+The half-filled circle at the end of the menu switches between light and dark. Visitors get their
+device's setting until they click it; after that their choice is remembered in their browser. The
+small script that does this is in the `<head>` of every page. Fonts load from Google Fonts: Source Serif 4 for text and
 IBM Plex Mono for dates and labels.
