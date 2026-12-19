@@ -101,21 +101,20 @@ a:hover { color: var(--muted); text-decoration-style: solid; }
   :root:not([data-theme="light"]) .logo-dark { display: block !important; }
 }
 
-/* Light/dark toggle: a small half-filled circle at the end of the nav */
+/* Light/dark toggle: a small half-filled circle in the footer, after LinkedIn */
+.footer-links { display: inline-flex; align-items: center; gap: 0.5em; }
 .theme-toggle {
-  flex: 0 0 auto;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 8px 14px;
+  padding: 2px;
   border: 0;
   background: none;
   color: var(--muted);
   cursor: pointer;
   font: inherit;
 }
-.theme-toggle:hover { color: var(--ink); background: var(--wash); }
-.theme-toggle:focus-visible { outline: 1px solid var(--ink); outline-offset: -4px; }
+.theme-toggle:hover { color: var(--ink); }
+.theme-toggle:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 .theme-toggle svg { display: block; }
 
 /* ---------- Text ---------- */
@@ -225,8 +224,7 @@ table.data tbody th { width: 30%; }
   .contact-links .label { display: block; width: auto; }
   .site-nav { border-width: 1px 0 0 1px; }
   .site-nav a, .site-nav a:last-child { flex: 1 1 50%; font-size: 16px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .site-nav .logo { flex: 1 1 calc(100% - 52px); justify-content: center; order: -2; }
-  .site-nav .theme-toggle { flex: 0 0 52px; order: -1; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .site-nav .logo { flex: 1 1 100%; justify-content: center; }
 }
 
 @media print {
